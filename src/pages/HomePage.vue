@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { api } from 'boot/axios'
 import HeroSection from '@/components/HeroSection.vue'
+import AnthemSection from '@/components/AnthemSection.vue'
 import type { Monument } from '@/types/monument'
 import type { Position } from '@/types/position'
 import {
@@ -562,6 +563,9 @@ const scrollToContent = () => {
           </q-card-section>
         </q-card>
       </section>
+
+      <!-- Himne de la falla -->
+      <AnthemSection />
 
       <!-- CTA -->
       <section class="text-center q-py-xl">
