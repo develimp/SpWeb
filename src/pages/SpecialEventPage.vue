@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { specialEvent } from '@/data/specialEvent'
+import type { SpecialEventSponsor } from '@/data/specialEvent'
 
 defineOptions({
   name: 'SpecialEvent',
 })
 
 const showPoster = ref(false)
+const showSponsor = ref(false)
+const activeSponsor = ref<SpecialEventSponsor | null>(null)
+
+function openSponsor(sponsor: SpecialEventSponsor) {
+  activeSponsor.value = sponsor
+  showSponsor.value = true
+}
 </script>
 
 <template>
@@ -75,26 +83,43 @@ const showPoster = ref(false)
         </div>
 
         <div class="sponsors-grid">
-          <component
-            :is="sponsor.website ? 'a' : 'div'"
+          <div
             v-for="sponsor in specialEvent.sponsors"
             :key="sponsor.id"
-            :href="sponsor.website || undefined"
-            :target="sponsor.website ? '_blank' : undefined"
-            :rel="sponsor.website ? 'noopener noreferrer' : undefined"
-            :aria-label="sponsor.website ? `Visita la web de ${sponsor.name}` : undefined"
             class="sponsor-card"
-            :class="{ 'sponsor-card--link': sponsor.website }"
           >
-            <q-img
-              :src="sponsor.image"
-              :alt="sponsor.name"
-              :ratio="2"
-              fit="contain"
-              class="sponsor-image"
-            />
+            <button
+              type="button"
+              class="sponsor-image-button"
+              :aria-label="`Amplia la imatge de ${sponsor.name}`"
+              @click="openSponsor(sponsor)"
+            >
+              <q-img
+                :src="sponsor.image"
+                :alt="sponsor.name"
+                :ratio="2"
+                fit="contain"
+                class="sponsor-image"
+              />
+              <span class="sponsor-image-hint" aria-hidden="true">
+                <q-icon name="zoom_in" size="28px" />
+              </span>
+            </button>
+
             <div class="sponsor-name">{{ sponsor.name }}</div>
-          </component>
+
+            <a
+              v-if="sponsor.website"
+              :href="sponsor.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sponsor-link"
+              :aria-label="`Visita la web de ${sponsor.name}`"
+            >
+              <q-icon name="open_in_new" size="14px" />
+              Visitar web
+            </a>
+          </div>
         </div>
       </section>
     </div>
@@ -115,6 +140,47 @@ const showPoster = ref(false)
           icon="close"
           color="white"
           aria-label="Tanca el cartell"
+          class="poster-dialog-close"
+        />
+      </q-card>
+    </q-dialog>
+    <q-dialog v-model="showSponsor">
+      <q-card v-if="activeSponsor" class="sponsor-dialog-card">
+        <q-img
+          :src="activeSponsor.image"
+          :alt="activeSponsor.name"
+          :ratio="2"
+          fit="contain"
+          class="expanded-sponsor-image"
+        />
+        <div class="sponsor-dialog-footer">
+          <div class="text-subtitle1 text-weight-bold text-white">
+            {{ activeSponsor.name }}
+          </div>
+          <div class="row items-center q-gutter-sm q-mt-sm">
+            <q-btn
+              v-if="activeSponsor.website"
+              color="primary"
+              text-color="white"
+              icon="open_in_new"
+              label="Visitar web"
+              :href="activeSponsor.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              unelevated
+              no-caps
+            />
+            <q-btn v-close-popup flat color="white" label="Tanca" no-caps />
+          </div>
+        </div>
+        <q-btn
+          v-close-popup
+          round
+          dense
+          flat
+          icon="close"
+          color="white"
+          aria-label="Tanca la imatge del patrocinador"
           class="poster-dialog-close"
         />
       </q-card>
@@ -223,51 +289,84 @@ const showPoster = ref(false)
 
 .sponsors-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
 }
 
 .sponsor-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 18px;
+  gap: 12px;
+  padding: 20px;
   border: 1px solid rgba(17, 17, 17, 0.08);
   border-radius: 14px;
   background: #fff;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
 }
 
-.sponsor-card--link {
-  cursor: pointer;
+.sponsor-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
 }
 
-.sponsor-card--link:hover,
-.sponsor-card--link:focus-visible {
-  transform: translateY(-3px);
-  border-color: rgba(232, 98, 26, 0.4);
-  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.1);
-}
-
-.sponsor-card--link:focus-visible {
+.sponsor-image-button:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
 
 .sponsor-image {
+  display: block;
   width: 100%;
   background: #fff;
+  transition: transform 0.25s ease;
+}
+
+.sponsor-image-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(17, 17, 17, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sponsor-image-button:hover .sponsor-image {
+  transform: scale(1.03);
+}
+
+.sponsor-image-button:hover .sponsor-image-hint,
+.sponsor-image-button:focus-visible .sponsor-image-hint {
+  opacity: 1;
 }
 
 .sponsor-name {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--secondary);
   text-align: center;
+}
+
+.sponsor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sponsor-link:hover {
+  text-decoration: underline;
 }
 
 .poster-dialog-card {
@@ -287,6 +386,21 @@ const showPoster = ref(false)
   right: 8px;
   z-index: 1;
   background: rgba(0, 0, 0, 0.55);
+}
+
+.sponsor-dialog-card {
+  position: relative;
+  width: min(90vw, 800px);
+  max-width: 800px;
+  background: #111;
+}
+
+.expanded-sponsor-image {
+  background: #fff;
+}
+
+.sponsor-dialog-footer {
+  padding: 16px 20px 20px;
 }
 
 @media (max-width: 599px) {

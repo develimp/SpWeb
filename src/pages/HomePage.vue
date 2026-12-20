@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { api } from 'boot/axios'
 import HeroSection from '@/components/HeroSection.vue'
+import { specialEvent } from '@/data/specialEvent'
 import AnthemSection from '@/components/AnthemSection.vue'
 import type { Monument } from '@/types/monument'
 import type { Position } from '@/types/position'
@@ -285,6 +286,49 @@ const scrollToContent = () => {
     <HeroSection @scroll="scrollToContent" />
 
     <div ref="scrollRef" class="q-pa-md q-py-xl container">
+      <!-- Banner d'esdeveniment especial (temporal) -->
+      <section class="q-mb-xl">
+        <router-link
+          to="/special-event"
+          class="special-event-banner"
+          :aria-label="`Descobreix ${specialEvent.title}`"
+        >
+          <div class="banner-content">
+            <div class="banner-eyebrow">
+              <q-icon name="auto_awesome" size="16px" />
+              Esdeveniment especial
+            </div>
+            <h2 class="banner-title">{{ specialEvent.title }}</h2>
+            <p class="banner-subtitle">{{ specialEvent.subtitle }}</p>
+
+            <div class="banner-meta">
+              <span>
+                <q-icon name="event" size="18px" />
+                {{ specialEvent.date }}
+              </span>
+              <span>
+                <q-icon name="place" size="18px" />
+                {{ specialEvent.location }}
+              </span>
+            </div>
+
+            <span class="banner-cta">
+              Descobreix l'esdeveniment
+              <q-icon name="arrow_forward" size="18px" />
+            </span>
+          </div>
+
+          <div class="banner-poster">
+            <q-img
+              :src="specialEvent.poster"
+              :alt="specialEvent.posterAlt"
+              fit="cover"
+              class="banner-poster-image"
+            />
+          </div>
+        </router-link>
+      </section>
+
       <!-- Featured Year -->
       <section class="q-mb-xl">
         <!-- Loading state -->
@@ -662,6 +706,156 @@ const scrollToContent = () => {
 .container {
   max-width: 1400px;
   margin: 0 auto;
+}
+
+.special-event-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #fff;
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(232, 98, 26, 0.4), transparent 45%),
+    linear-gradient(115deg, #111 0%, #1d1510 60%, #3a1f10 100%);
+  box-shadow: 0 18px 45px rgba(17, 17, 17, 0.2);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 55px rgba(17, 17, 17, 0.28);
+
+    .banner-cta .q-icon {
+      transform: translateX(4px);
+    }
+
+    :deep(.q-img__image) {
+      transform: scale(1.05);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+  }
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.banner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffb98c;
+}
+
+.banner-title {
+  margin: 8px 0 6px;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+  color: #fff;
+}
+
+.banner-subtitle {
+  max-width: 560px;
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 0.25s ease;
+
+  .q-icon {
+    transition: transform 0.25s ease;
+  }
+}
+
+.special-event-banner:hover .banner-cta {
+  background: #d55412;
+}
+
+.banner-poster {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.banner-poster-image {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+
+  :deep(.q-img__image) {
+    transition: transform 0.4s ease;
+  }
+}
+
+@media (max-width: 767px) {
+  .special-event-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-poster {
+    order: -1;
+    height: 190px;
+  }
+
+  .banner-poster-image {
+    min-height: 190px;
+  }
 }
 
 .text-decoration-none {

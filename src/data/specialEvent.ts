@@ -36,25 +36,31 @@ export const specialEvent: SpecialEvent = {
   sponsors: [
     {
       id: 'sponsor-1',
-      name: 'Patrocinador 1',
-      image: 'https://placehold.co/400x200/FFFFFF/111111/png?text=Patrocinador+1',
-      website: 'https://www.example.com',
+      name: 'Café del Mercat',
+      image: '/cafe-mercat.webp',
+      // website: 'https://www.example.com',
     },
     {
       id: 'sponsor-2',
-      name: 'Patrocinador 2',
-      image: 'https://placehold.co/400x200/FFFFFF/111111/png?text=Patrocinador+2',
-      website: 'https://www.example.com',
+      name: 'Digit Imprés',
+      image: '/digit-impres.webp',
+      // website: 'https://www.example.com',
     },
     {
       id: 'sponsor-3',
-      name: 'Patrocinador 3',
-      image: 'https://placehold.co/400x200/FFFFFF/111111/png?text=Patrocinador+3',
+      name: 'Abel Pérez',
+      image: '/abel-perez.webp',
+      // website: 'https://www.example.com',
     },
     {
       id: 'sponsor-4',
-      name: 'Patrocinador 4',
-      image: 'https://placehold.co/400x200/FFFFFF/111111/png?text=Patrocinador+4',
+      name: 'Fruites i Verdures García Torrent',
+      image: '/garcia-torrent.webp',
+    },
+    {
+      id: 'sponsor-5',
+      name: 'Oskiñez',
+      image: '/oskinez.webp',
     },
   ],
 }
