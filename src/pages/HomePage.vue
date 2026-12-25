@@ -296,7 +296,7 @@ const scrollToContent = () => {
           <div class="banner-content">
             <div class="banner-eyebrow">
               <q-icon name="auto_awesome" size="16px" />
-              Esdeveniment especial
+              Event especial
             </div>
             <h2 class="banner-title">{{ specialEvent.title }}</h2>
             <p class="banner-subtitle">{{ specialEvent.subtitle }}</p>
@@ -313,7 +313,7 @@ const scrollToContent = () => {
             </div>
 
             <span class="banner-cta">
-              Descobreix l'esdeveniment
+              Descobreix-lo
               <q-icon name="arrow_forward" size="18px" />
             </span>
           </div>

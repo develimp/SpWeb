@@ -21,7 +21,7 @@ function openSponsor(sponsor: SpecialEventSponsor) {
   <q-page class="special-event-page">
     <section class="hero-small q-py-xl">
       <div class="container text-center">
-        <div class="event-eyebrow q-mb-sm">Esdeveniment especial</div>
+        <div class="event-eyebrow q-mb-sm">Event especial</div>
         <h1 class="text-h3 text-weight-bold text-secondary q-mb-md">
           {{ specialEvent.title }}
         </h1>
@@ -64,7 +64,7 @@ function openSponsor(sponsor: SpecialEventSponsor) {
         <div class="col-12 col-md-7">
           <h2 class="text-h5 text-weight-bold text-secondary q-mb-md">
             <q-icon name="info_outline" color="primary" class="q-mr-sm" />
-            Sobre l'esdeveniment
+            Informació
           </h2>
           <p class="event-description text-body1 text-grey-9">
             {{ specialEvent.description }}
@@ -77,9 +77,6 @@ function openSponsor(sponsor: SpecialEventSponsor) {
           <h2 class="text-h5 text-weight-bold text-secondary q-mb-xs">
             Amb la col·laboració de
           </h2>
-          <div class="text-body2 text-grey-7">
-            Gràcies a tots els patrocinadors que fan possible aquest esdeveniment
-          </div>
         </div>
 
         <div class="sponsors-grid">

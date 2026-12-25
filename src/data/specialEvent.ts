@@ -21,7 +21,14 @@ export const specialEvent: SpecialEvent = {
   subtitle: 'Organitzen: Falla Sants Patrons i Falla Sant Judes Tadeu',
   date: 'Dissabte 30 de gener a les 18:30',
   location: 'Casal de la Falla Sants Patrons (Taronger, 23)',
-  description: `Les falles Sants Patrons i Sant Judes Tadeu organitzen un monòleg amb Óscar Tramoyeres on les rises estan assegurades.
+  description: `"Vaig a intentar fer un xicotet resum de qui soc, encara que la millor manera de conéixer-me de veritat és venint a vore els meus monòlegs en directe.
+
+  És ahí, damunt d'un escenari, on trac el meu verdader jo, i et promet que tornaràs a casa amb uns quants somriures de més.
+
+  Monologuista, actor, presentador, còmic de Valencia Comedy i rostre habitual de la televisió autonòmica valenciana, À Punt, en programes com ara:
+  Atrapa’m si pots, Comediants, No temin trellat, Assumptes interns, Així dona gust, TAP Zàping o el Programa Campanades de Cap d’Any, entre altres."
+  
+  Les falles Sants Patrons i Sant Judes Tadeu organitzen un monòleg amb Óscar Tramoyeres on les rises estan assegurades.
 
   El preu de l'entrada es de 12€ i es pot adquirir els divendres als casals de les falles organitzadores o al Café del Mercat (Faustino Blasco, 18).
 
@@ -31,7 +38,7 @@ export const specialEvent: SpecialEvent = {
 
   No t'ho pots perdre!`,
   poster:
-    '/cartell.webp',
+    '/monoleg-tramoyeres.webp',
   posterAlt: 'Cartell',
   sponsors: [
     {
